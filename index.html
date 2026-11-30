@@ -415,10 +415,10 @@
   }
   .cr.copied .cr-hint { opacity: 1; }
 
-  /* Laser-engraver "Open Notes" button + right-side cluster */
+  /* Small action buttons inside a circuit row ("Open Notes", "Copy short") + right-side cluster */
   .cr-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .cr-search { display: none; }   /* hidden search terms, surfaced by the filter only */
-  .lens-notes-btn {
+  .cr-btn {
     font-family: var(--mono);
     font-size: 9px;
     letter-spacing: 0.08em;
@@ -432,7 +432,7 @@
     white-space: nowrap;
     transition: background 0.12s, color 0.12s, border-color 0.12s;
   }
-  .lens-notes-btn:hover { background: var(--today); border-color: var(--today); color: var(--bg); }
+  .cr-btn:hover { background: var(--today); border-color: var(--today); color: var(--bg); }
 
   /* Lens notes modal (popup) */
   .lens-modal {
@@ -1391,72 +1391,58 @@
         <span class="section-tag">collapsed</span>
       </button>
       <div class="section-body">
-        <div class="circuit-tip">↓ Click any row to copy its interface name</div>
+        <div class="circuit-tip">Updated for GTNH 2.9<br>↓ Click any row to copy its interface name</div>
         <div class="circuit-section">
 
           <!-- ── LARGE CHEMICAL REACTOR ── -->
           <div class="circuit-group" data-aliases="Large Chemical Reactor LCR">
             <div class="cg-heading">Large Chemical Reactor</div>
             <!-- data-copy = text sent to clipboard. Edit independently of the label. -->
-            <div class="cr" data-copy="LCR - C0, C4, C6, C7, C12, C14, C16, C17, C18, C19, C23, Copper Plate, Dragon Heart, Tiny Pile of Infinity Catalyst Dust" onclick="copyRow(this)"><span class="cr-label">LCR - C0, C4, C6, C7, C12, C14, C16, C17, C18, C19, C23, Copper Plate, Dragon Heart, Tiny Pile of Infinity Catalyst Dust</span><span class="cr-hint">COPIED!</span></div>
-            <div class="cr" data-copy="LCR - C5, C13" onclick="copyRow(this)"><span class="cr-label">LCR - C5, C13</span><span class="cr-hint">COPIED!</span></div>
-            <div class="cr" data-copy="LCR - C3, C8" onclick="copyRow(this)"><span class="cr-label">LCR - C3, C8</span><span class="cr-hint">COPIED!</span></div>
-            <div class="cr" data-copy="LCR - C1" onclick="copyRow(this)"><span class="cr-label">LCR - C1</span><span class="cr-hint">COPIED!</span></div>
-            <div class="cr" data-copy="LCR - C9, C11, C21" onclick="copyRow(this)"><span class="cr-label">LCR - C9, C11, C21</span><span class="cr-hint">COPIED!</span></div>
-            <div class="cr" data-copy="LCR - C10, C24" onclick="copyRow(this)"><span class="cr-label">LCR - C10, C24</span><span class="cr-hint">COPIED!</span></div>
-            <div class="cr" data-copy="LCR - C2, C22" onclick="copyRow(this)"><span class="cr-label">LCR - C2, C22</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="LCR - C0, C11, C13, C16, C17, C18, C19, C24, Magmatter Nanites, Tiny Pile of Infinity Catalyst Dust, Copper Plate, Dragon Heart, Contaminated Singularity" onclick="copyRow(this)"><span class="cr-label">LCR - C0, C11, C13, C16, C17, C18, C19, C24, Magmatter Nanites, Tiny Pile of Infinity Catalyst Dust, Copper Plate, Dragon Heart, Contaminated Singularity</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="LCR - C1, C12, C14, C15" onclick="copyRow(this)"><span class="cr-label">LCR - C1, C12, C14, C15</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="LCR - C3, C8, C21" onclick="copyRow(this)"><span class="cr-label">LCR - C3, C8, C21</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="LCR - C2, C6, C7, C22" onclick="copyRow(this)"><span class="cr-label">LCR - C2, C6, C7, C22</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="LCR - C9" onclick="copyRow(this)"><span class="cr-label">LCR - C9</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="LCR - C4, C23" onclick="copyRow(this)"><span class="cr-label">LCR - C4, C23</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="LCR - C5, C10" onclick="copyRow(this)"><span class="cr-label">LCR - C5, C10</span><span class="cr-hint">COPIED!</span></div>
           </div>
 
           <!-- ── MULTIBLOCK MIXER ── -->
           <div class="circuit-group" data-aliases="Industrial Mixing Machine Mixer Multiblock">
             <div class="cg-heading">Mixer</div>
-            <div class="cr" data-copy="Mixer - C0, C6, C7, C9, C10, C11, C13, C14, C20, Arcane Spa" onclick="copyRow(this)"><span class="cr-label">Mixer - C0, C6, C7, C9, C10, C11, C13, C14, C20, Arcane Spa</span><span class="cr-hint">COPIED!</span></div>
-            <div class="cr" data-copy="Mixer - C1, C8" onclick="copyRow(this)"><span class="cr-label">Mixer - C1, C8</span><span class="cr-hint">COPIED!</span></div>
-            <div class="cr" data-copy="Mixer - C4, C17, C18" onclick="copyRow(this)"><span class="cr-label">Mixer - C4, C17, C18</span><span class="cr-hint">COPIED!</span></div>
-            <div class="cr" data-copy="Mixer - C16" onclick="copyRow(this)"><span class="cr-label">Mixer - C16</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="Mixer - C0, C5, C7, C8, C9, C10, C11, C13, C14, Arcane Spa" onclick="copyRow(this)"><span class="cr-label">Mixer - C0, C5, C7, C8, C9, C10, C11, C13, C14, Arcane Spa</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="Mixer - C4, C12, C17, C18" onclick="copyRow(this)"><span class="cr-label">Mixer - C4, C12, C17, C18</span><span class="cr-hint">COPIED!</span></div>
             <div class="cr" data-copy="Mixer - C2" onclick="copyRow(this)"><span class="cr-label">Mixer - C2</span><span class="cr-hint">COPIED!</span></div>
-            <div class="cr" data-copy="Mixer - C3, C5, C12, C15" onclick="copyRow(this)"><span class="cr-label">Mixer - C3, C5, C12, C15</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="Mixer - C1" onclick="copyRow(this)"><span class="cr-label">Mixer - C1</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="Mixer - C6, C16, C20" onclick="copyRow(this)"><span class="cr-label">Mixer - C6, C16, C20</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="Mixer - C3, C15" onclick="copyRow(this)"><span class="cr-label">Mixer - C3, C15</span><span class="cr-hint">COPIED!</span></div>
           </div>
 
           <!-- ── ALLOY BLAST SMELTER ── -->
           <div class="circuit-group" data-aliases="Alloy Blast Smelter ABS">
             <div class="cg-heading">Alloy Blast Smelter</div>
-            <div class="cr" data-copy="ABS - C0, C2, C3, C8, C12, C14, C15, C17, C20, C21" onclick="copyRow(this)"><span class="cr-label">ABS - C0, C2, C3, C8, C12, C14, C15, C17, C20, C21</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="ABS - C0, C3, C5, C6, C7, C8, C12, C14, C15, C17, C20, C21" onclick="copyRow(this)"><span class="cr-label">ABS - C0, C3, C5, C6, C7, C8, C12, C14, C15, C17, C20, C21</span><span class="cr-hint">COPIED!</span></div>
             <div class="cr" data-copy="ABS - C1" onclick="copyRow(this)"><span class="cr-label">ABS - C1</span><span class="cr-hint">COPIED!</span></div>
-            <div class="cr" data-copy="ABS - C4, C6, C7, C11" onclick="copyRow(this)"><span class="cr-label">ABS - C4, C6, C7, C11</span><span class="cr-hint">COPIED!</span></div>
-            <div class="cr" data-copy="ABS - C5" onclick="copyRow(this)"><span class="cr-label">ABS - C5</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="ABS - C4" onclick="copyRow(this)"><span class="cr-label">ABS - C4</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="ABS - C2, C11" onclick="copyRow(this)"><span class="cr-label">ABS - C2, C11</span><span class="cr-hint">COPIED!</span></div>
           </div>
 
-          <!-- ── BLAST FURNACE (toggleable) ── -->
-          <!-- Toggle: clicking the link swaps which ebf-block is shown -->
+          <!-- ── BLAST FURNACE ── -->
           <div class="circuit-group" data-aliases="Electric Blast Furnace EBF">
             <div class="cg-heading">Electric Blast Furnace</div>
+            <div class="cr" data-copy="EBF - C0, C11, C13, C16, C17, C22, C24, Yttrium Oxide Dust" onclick="copyRow(this)"><span class="cr-label">EBF - C0, C11, C13, C16, C17, C22, C24, Yttrium Oxide Dust</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="EBF - C3" onclick="copyRow(this)"><span class="cr-label">EBF - C3</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="EBF - C2" onclick="copyRow(this)"><span class="cr-label">EBF - C2</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="EBF - C1, C12" onclick="copyRow(this)"><span class="cr-label">EBF - C1, C12</span><span class="cr-hint">COPIED!</span></div>
+          </div>
 
-            <!-- CUSTOM SETUP (shown by default) -->
-            <div class="assembler-block" id="ebf-custom">
-              <div class="cg-note">This setup merges C2 and C11 onto one bus, which causes a few recipe conflicts:<br>"Hot Silicon Solar Grade (Poly SI) Ingot" vs "Monocrystalline Silicon Boule"<br>"Gallium Arsenide Ingot" vs "Gallium Arsenide Crystal"<br>The rest are unlikely to come up in general EBF automation; check NEI in-game for the full list.</div>
-              <span class="asm-toggle-link" onclick="toggleEbf()">Click here to show the Original setup.</span>
-              <div class="cr" data-copy="EBF - C0, C3, C13, C16, C17, C22, C24, Yttrium Oxide Dust" onclick="copyRow(this)"><span class="cr-label">EBF - C0, C3, C13, C16, C17, C22, C24, Yttrium Oxide Dust</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="EBF - C1, C12" onclick="copyRow(this)"><span class="cr-label">EBF - C1, C12</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="EBF - C2, C11" onclick="copyRow(this)"><span class="cr-label">EBF - C2, C11</span><span class="cr-hint">COPIED!</span></div>
-            </div>
-
-            <!-- ORIGINAL SETUP (hidden by default) -->
-            <div class="assembler-block hidden" id="ebf-original">
-              <span class="asm-toggle-link" onclick="toggleEbf()">Click here to show the Custom setup.</span>
-              <div class="cr" data-copy="EBF - C0, C3, C13, C16, C17, C22, C24, Yttrium Oxide Dust" onclick="copyRow(this)"><span class="cr-label">EBF - C0, C3, C13, C16, C17, C22, C24, Yttrium Oxide Dust</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="EBF - C1, C12" onclick="copyRow(this)"><span class="cr-label">EBF - C1, C12</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="EBF - C2" onclick="copyRow(this)"><span class="cr-label">EBF - C2</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="EBF - C11" onclick="copyRow(this)"><span class="cr-label">EBF - C11</span><span class="cr-hint">COPIED!</span></div>
-            </div>
-
-          </div><!-- /ebf circuit-group -->
-
-          <!-- ── CHEMICAL PLANT ── -->
+          <!-- ── CHEMICAL PLANT ──
+               Row 1 has a "Copy short" button: it copies the same bus written with
+               circuit ranges (the button's data-copy) instead of the full list. -->
           <div class="circuit-group" data-aliases="ExxonMobil Chemical Plant Exxon">
             <div class="cg-heading">ExxonMobil Chemical Plant</div>
-            <div class="cr" data-copy="Exxon - C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C12, C14, C16, C17, C18, C19, C21, C22" onclick="copyRow(this)"><span class="cr-label">Exxon - C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C12, C14, C16, C17, C18, C19, C21, C22</span><span class="cr-hint">COPIED!</span></div>
-            <div class="cr" data-copy="Exxon - C11, C13, C20, C23" onclick="copyRow(this)"><span class="cr-label">Exxon - C11, C13, C20, C23</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="Exxon - C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C12, C13, C14, C16, C17, C18, C21, C22, C23" onclick="copyRow(this)"><span class="cr-label">Exxon - C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C12, C13, C14, C16, C17, C18, C21, C22, C23</span><span class="cr-right"><button type="button" class="cr-btn" data-copy="Exxon - C0-C9, C12-C14, C16-C18, C21-C23" title="Copies: Exxon - C0-C9, C12-C14, C16-C18, C21-C23" onclick="copyAlt(event, this)">Copy short</button><span class="cr-hint">COPIED!</span></span></div>
+            <div class="cr" data-copy="Exxon - C11, C19, C20" onclick="copyRow(this)"><span class="cr-label">Exxon - C11, C19, C20</span><span class="cr-hint">COPIED!</span></div>
           </div>
 
           <!-- ── ASSEMBLER (toggleable) ── -->
@@ -1464,23 +1450,24 @@
           <div class="circuit-group">
             <div class="cg-heading">Assembler</div>
 
-            <!-- DEDICATED ASSEMBLERS (shown by default) -->
+            <!-- CUSTOM SETUP (shown by default): circuit buses only, extras on dedicated assemblers -->
             <div class="assembler-block" id="asm-dedicated">
               <div class="cg-note">Does not include ztones recipes, hint dot recipes and volumetric flask recipes that have many circuit variants.<br>Blocking mode may not work correctly if using anything other than the Circuits, so these have been separated onto dedicated assemblers.</div>
               <span class="asm-toggle-link" onclick="toggleAsm()">Click here to show the Original setup.</span>
-              <div class="cr" data-copy="Assembler - C0, C15, C17, C18" onclick="copyRow(this)"><span class="cr-label">Assembler - C0, C15, C17, C18</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="Assembler - C1, C23" onclick="copyRow(this)"><span class="cr-label">Assembler - C1, C23</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="Assembler - C6, C11, C16, C22" onclick="copyRow(this)"><span class="cr-label">Assembler - C6, C11, C16, C22</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="Assembler - C5, C24" onclick="copyRow(this)"><span class="cr-label">Assembler - C5, C24</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="Assembler - C4" onclick="copyRow(this)"><span class="cr-label">Assembler - C4</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="Assembler - C9, C19, C20" onclick="copyRow(this)"><span class="cr-label">Assembler - C9, C19, C20</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="Assembler - C3, C14" onclick="copyRow(this)"><span class="cr-label">Assembler - C3, C14</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C0, C10, C13, C14, C15, C18, C22" onclick="copyRow(this)"><span class="cr-label">Assembler - C0, C10, C13, C14, C15, C18, C22</span><span class="cr-hint">COPIED!</span></div>
               <div class="cr" data-copy="Assembler - C8" onclick="copyRow(this)"><span class="cr-label">Assembler - C8</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="Assembler - C2, C10, C13, C21" onclick="copyRow(this)"><span class="cr-label">Assembler - C2, C10, C13, C21</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="Assembler - C7, C12" onclick="copyRow(this)"><span class="cr-label">Assembler - C7, C12</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C4" onclick="copyRow(this)"><span class="cr-label">Assembler - C4</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C1" onclick="copyRow(this)"><span class="cr-label">Assembler - C1</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C3" onclick="copyRow(this)"><span class="cr-label">Assembler - C3</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C6, C17" onclick="copyRow(this)"><span class="cr-label">Assembler - C6, C17</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C5, C24" onclick="copyRow(this)"><span class="cr-label">Assembler - C5, C24</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C9, C20" onclick="copyRow(this)"><span class="cr-label">Assembler - C9, C20</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C2, C11, C21" onclick="copyRow(this)"><span class="cr-label">Assembler - C2, C11, C21</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C12, C19, C23" onclick="copyRow(this)"><span class="cr-label">Assembler - C12, C19, C23</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C7, C16" onclick="copyRow(this)"><span class="cr-label">Assembler - C7, C16</span><span class="cr-hint">COPIED!</span></div>
               <div class="sub-heading" style="margin-top:8px">Extra</div>
               <div class="cr" data-copy="Assembler - Mold (Boots), Naga, Lich, Hydra, Ur-ghast, Snow Queen Trophy" onclick="copyRow(this)"><span class="cr-label">Assembler - Mold (Boots), Naga, Lich, Hydra, Ur-ghast, Snow Queen Trophy</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="Assembler - Mold (Leggings), Blood Orb, Remote Orderer" onclick="copyRow(this)"><span class="cr-label">Assembler - Mold (Leggings), Blood Orb, Remote Orderer</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - Mold (Leggings), Blood Orb, Pseudo-Inversion Sigil, Remote Orderer" onclick="copyRow(this)"><span class="cr-label">Assembler - Mold (Leggings), Blood Orb, Pseudo-Inversion Sigil, Remote Orderer</span><span class="cr-hint">COPIED!</span></div>
               <div class="cr" data-copy="Assembler - Mold (Helmet)" onclick="copyRow(this)"><span class="cr-label">Assembler - Mold (Helmet)</span><span class="cr-hint">COPIED!</span></div>
               <div class="cr" data-copy="Assembler - Mold (Chestplate)" onclick="copyRow(this)"><span class="cr-label">Assembler - Mold (Chestplate)</span><span class="cr-hint">COPIED!</span></div>
             </div>
@@ -1489,49 +1476,49 @@
             <div class="assembler-block hidden" id="asm-original">
               <div class="cg-note">Does not include ztones recipes, hint dot recipes and volumetric flask recipes that have many circuit variants.<br>Blocking mode may not work correctly if using anything other than the Circuits, so these have been separated onto dedicated assemblers.</div>
               <span class="asm-toggle-link" onclick="toggleAsm()">Click here to show the Custom setup.</span>
-              <div class="cr" data-copy="Assembler - C0, C15, C17, C18, Blood Orb" onclick="copyRow(this)"><span class="cr-label">Assembler - C0, C15, C17, C18, Blood Orb</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="Assembler - C1, C23, Ur-ghast Trophy, Remote Orderer" onclick="copyRow(this)"><span class="cr-label">Assembler - C1, C23, Ur-ghast Trophy, Remote Orderer</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="Assembler - C6, C11, C16, C22, Mold (Boots), Naga Trophy" onclick="copyRow(this)"><span class="cr-label">Assembler - C6, C11, C16, C22, Mold (Boots), Naga Trophy</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="Assembler - C5, C24, Mold (Leggings), Hydra Trophy" onclick="copyRow(this)"><span class="cr-label">Assembler - C5, C24, Mold (Leggings), Hydra Trophy</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="Assembler - C4, Lich Trophy, Mold (Helmet)" onclick="copyRow(this)"><span class="cr-label">Assembler - C4, Lich Trophy, Mold (Helmet)</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="Assembler - C9, C19, C20, Mold (Chestplate), Snow Queen Trophy" onclick="copyRow(this)"><span class="cr-label">Assembler - C9, C19, C20, Mold (Chestplate), Snow Queen Trophy</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="Assembler - C3, C14" onclick="copyRow(this)"><span class="cr-label">Assembler - C3, C14</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="Assembler - C8" onclick="copyRow(this)"><span class="cr-label">Assembler - C8</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="Assembler - C2, C10, C13, C21" onclick="copyRow(this)"><span class="cr-label">Assembler - C2, C10, C13, C21</span><span class="cr-hint">COPIED!</span></div>
-              <div class="cr" data-copy="Assembler - C7, C12" onclick="copyRow(this)"><span class="cr-label">Assembler - C7, C12</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C0, C10, C13, C14, C15, C18, C22, Blood Orb, Pseudo-Inversion Sigil" onclick="copyRow(this)"><span class="cr-label">Assembler - C0, C10, C13, C14, C15, C18, C22, Blood Orb, Pseudo-Inversion Sigil</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C8, Mold (Leggings), Ur-ghast Trophy" onclick="copyRow(this)"><span class="cr-label">Assembler - C8, Mold (Leggings), Ur-ghast Trophy</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C4, Mold (Chestplate), Snow Queen Trophy, Remote Orderer" onclick="copyRow(this)"><span class="cr-label">Assembler - C4, Mold (Chestplate), Snow Queen Trophy, Remote Orderer</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C1, Naga Trophy" onclick="copyRow(this)"><span class="cr-label">Assembler - C1, Naga Trophy</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C3, Hydra Trophy" onclick="copyRow(this)"><span class="cr-label">Assembler - C3, Hydra Trophy</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C6, C17, Lich Trophy" onclick="copyRow(this)"><span class="cr-label">Assembler - C6, C17, Lich Trophy</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C5, C24" onclick="copyRow(this)"><span class="cr-label">Assembler - C5, C24</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C9, C20, Mold (Helmet)" onclick="copyRow(this)"><span class="cr-label">Assembler - C9, C20, Mold (Helmet)</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C2, C11, C21" onclick="copyRow(this)"><span class="cr-label">Assembler - C2, C11, C21</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C12, C19, C23" onclick="copyRow(this)"><span class="cr-label">Assembler - C12, C19, C23</span><span class="cr-hint">COPIED!</span></div>
+              <div class="cr" data-copy="Assembler - C7, C16, Mold (Boots)" onclick="copyRow(this)"><span class="cr-label">Assembler - C7, C16, Mold (Boots)</span><span class="cr-hint">COPIED!</span></div>
             </div>
 
           </div><!-- /assembler circuit-group -->
 
           <!-- ── COMPONENT ASSEMBLY LINE ── -->
-          <div class="circuit-group" data-aliases="Component Assembly Line CAL">
+          <div class="circuit-group" data-aliases="Component Assembly Line CoAL CAL">
             <div class="cg-heading">Component Assembly Line</div>
-            <div class="cr" data-copy="CAL - Circuitless, #4, #6, #1, #5" onclick="copyRow(this)"><span class="cr-label">CAL - Circuitless, #4, #6, #1, #5</span><span class="cr-hint">COPIED!</span></div>
-            <div class="cr" data-copy="CAL - #7, #2" onclick="copyRow(this)"><span class="cr-label">CAL - #7, #2</span><span class="cr-hint">COPIED!</span></div>
-            <div class="cr" data-copy="CAL - #3" onclick="copyRow(this)"><span class="cr-label">CAL - #3</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="CoAL - C0, C1, C4, C5, C6, C8" onclick="copyRow(this)"><span class="cr-label">CoAL - C0, C1, C4, C5, C6, C8</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="CoAL - C2, C7" onclick="copyRow(this)"><span class="cr-label">CoAL - C2, C7</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="CoAL - C3" onclick="copyRow(this)"><span class="cr-label">CoAL - C3</span><span class="cr-hint">COPIED!</span></div>
           </div>
 
           <!-- ── LASER ENGRAVER ──
-               Rows are named by lens COLOUR. Clicking a row copies the label
-               (e.g. "Laser Engraver - Green"). The "Open Notes" button opens a
-               popup listing every lens of that colour - data lives in
-               LENS_COLORS / LENS_NOTES in the script. The hidden .cr-search span
-               holds the matching lens names so the filter still finds them.
-               Endereye and Enderpearl/Nether Star are "Unique" lenses with no
-               colour group, so they get no Open Notes button. -->
+               Each row has data-lens="<key>" pointing into LENS_NOTES in the script.
+               At load, initLaserRows() adds hidden search terms (colour names plus
+               every matching lens) and, for rows that list at least one colour, an
+               "Open Notes" button. A colour on a row means any lens of that colour
+               (see LENS_COLORS); a lens name means only that lens. A new row needs
+               a matching LENS_NOTES entry. -->
           <div class="circuit-group" data-aliases="Laser Engraver Precision Lens">
             <div class="cg-heading">Laser Engraver</div>
-            <div class="cg-note">⚠ This list is NOT 100% certain, double-check before relying on it.<br>Any lens of the listed color works. Use Open Notes on a row to see them all.</div>
-            <div class="cr" data-copy="Laser Engraver - Misc" onclick="copyRow(this)"><span class="cr-label">Laser Engraver - Misc</span><span class="cr-search" aria-hidden="true">Circuitless Quite Certain Crystal Lens Amethyst Lens Olenite Lens Fayalite Lens Magneto Resonatic Lens Spodumene Lens Rock Salt Lens Dragonstone Lens Tanzanite Lens Reinforced Glass Lens Wood's Glass Lens Firestone Lens Force Lens</span><span class="cr-right"><button type="button" class="lens-notes-btn" onclick="openLensNotes(event,'Misc')">Open Notes</button><span class="cr-hint">COPIED!</span></span></div>
-            <div class="cr" data-copy="Laser Engraver - Red" onclick="copyRow(this)"><span class="cr-label">Laser Engraver - Red</span><span class="cr-search" aria-hidden="true">Ruby Lens Jasper Lens Spinel Lens Red Garnet Lens Ignis Lens Red Zircon Lens Fluorspar Lens Orundum Lens Lanthanum Hexaboride Lens</span><span class="cr-right"><button type="button" class="lens-notes-btn" onclick="openLensNotes(event,'Red')">Open Notes</button><span class="cr-hint">COPIED!</span></span></div>
-            <div class="cr" data-copy="Laser Engraver - Yellow" onclick="copyRow(this)"><span class="cr-label">Laser Engraver - Yellow</span><span class="cr-search" aria-hidden="true">Yellow Garnet Lens Aer Lens Bismutite Lens Prasiolite Lens</span><span class="cr-right"><button type="button" class="lens-notes-btn" onclick="openLensNotes(event,'Yellow')">Open Notes</button><span class="cr-hint">COPIED!</span></span></div>
-            <div class="cr" data-copy="Laser Engraver - Endereye" onclick="copyRow(this)"><span class="cr-label">Laser Engraver - Endereye</span><span class="cr-hint">COPIED!</span></div>
-            <div class="cr" data-copy="Laser Engraver - Orange, Lime" onclick="copyRow(this)"><span class="cr-label">Laser Engraver - Orange, Lime</span><span class="cr-search" aria-hidden="true">Topaz Lens Amber Lens Olivine Lens</span><span class="cr-right"><button type="button" class="lens-notes-btn" onclick="openLensNotes(event,'Orange, Lime')">Open Notes</button><span class="cr-hint">COPIED!</span></span></div>
-            <div class="cr" data-copy="Laser Engraver - Blue" onclick="copyRow(this)"><span class="cr-label">Laser Engraver - Blue</span><span class="cr-search" aria-hidden="true">Sapphire Lens Opal Lens Blue Topaz Lens Aqua Lens</span><span class="cr-right"><button type="button" class="lens-notes-btn" onclick="openLensNotes(event,'Blue')">Open Notes</button><span class="cr-hint">COPIED!</span></span></div>
-            <div class="cr" data-copy="Laser Engraver - Enderpearl, Nether Star" onclick="copyRow(this)"><span class="cr-label">Laser Engraver - Enderpearl, Nether Star</span><span class="cr-hint">COPIED!</span></div>
-            <div class="cr" data-copy="Laser Engraver - White" onclick="copyRow(this)"><span class="cr-label">Laser Engraver - White</span><span class="cr-search" aria-hidden="true">Diamond Lens Dilithium Lens Ordo Lens Glass Lens Cubic Zirconia Lens Salt Lens Forsterite Lens</span><span class="cr-right"><button type="button" class="lens-notes-btn" onclick="openLensNotes(event,'White')">Open Notes</button><span class="cr-hint">COPIED!</span></span></div>
-            <div class="cr" data-copy="Laser Engraver - Cyan" onclick="copyRow(this)"><span class="cr-label">Laser Engraver - Cyan</span><span class="cr-search" aria-hidden="true">Green Sapphire Lens Chromo-Alumino-Povondraite Lens Vanadio-Oxy-Dravite Lens</span><span class="cr-right"><button type="button" class="lens-notes-btn" onclick="openLensNotes(event,'Cyan')">Open Notes</button><span class="cr-hint">COPIED!</span></span></div>
-            <div class="cr" data-copy="Laser Engraver - Green" onclick="copyRow(this)"><span class="cr-label">Laser Engraver - Green</span><span class="cr-search" aria-hidden="true">Emerald Lens Terra Lens Hedenbergite Lens BArTiMaEuSNeK Lens Tiberium Lens Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG) Lens</span><span class="cr-right"><button type="button" class="lens-notes-btn" onclick="openLensNotes(event,'Green')">Open Notes</button><span class="cr-hint">COPIED!</span></span></div>
+            <div class="cg-note">⚠ Not fully tested for 2.9 and may have recipe conflicts. Double-check in NEI before relying on it.<br>A color name means any lens of that color works; a lens name means only that lens. Use Open Notes on a row to see the matching lenses.</div>
+            <div class="cr" data-copy="Laser Engraver - C0, Yellow, Pink, Lime, Purple, Fayalite, Quite Certain, Magneto, Dragonstone, Chromatic, Force, Wood's Glass" data-lens="main" onclick="copyRow(this)"><span class="cr-label">Laser Engraver - C0, Yellow, Pink, Lime, Purple, Fayalite, Quite Certain, Magneto, Dragonstone, Chromatic, Force, Wood's Glass</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="Laser Engraver - Red, Gravitational" data-lens="red" onclick="copyRow(this)"><span class="cr-label">Laser Engraver - Red, Gravitational</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="Laser Engraver - Cyan" data-lens="cyan" onclick="copyRow(this)"><span class="cr-label">Laser Engraver - Cyan</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="Laser Engraver - White, Orange" data-lens="white-orange" onclick="copyRow(this)"><span class="cr-label">Laser Engraver - White, Orange</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="Laser Engraver - Endereye, Firestone" data-lens="endereye" onclick="copyRow(this)"><span class="cr-label">Laser Engraver - Endereye, Firestone</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="Laser Engraver - Reinforced Glass, Cerium-doped" data-lens="reinforced" onclick="copyRow(this)"><span class="cr-label">Laser Engraver - Reinforced Glass, Cerium-doped</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="Laser Engraver - Blue" data-lens="blue" onclick="copyRow(this)"><span class="cr-label">Laser Engraver - Blue</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="Laser Engraver - Diamond" data-lens="diamond" onclick="copyRow(this)"><span class="cr-label">Laser Engraver - Diamond</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="Laser Engraver - Nether Star, Enderpearl" data-lens="nether-star" onclick="copyRow(this)"><span class="cr-label">Laser Engraver - Nether Star, Enderpearl</span><span class="cr-hint">COPIED!</span></div>
+            <div class="cr" data-copy="Laser Engraver - Green" data-lens="green" onclick="copyRow(this)"><span class="cr-label">Laser Engraver - Green</span><span class="cr-hint">COPIED!</span></div>
           </div>
 
         </div><!-- /.circuit-section -->
@@ -2006,10 +1993,10 @@
     return name ? slugify(name.textContent) : sec.id;
   }
 
-  // ── Copy row to clipboard ──────────────────────────────────────
-  function copyRow(el) {
-    const text = el.getAttribute('data-copy');
-    if (!text) return;
+  // ── Copy to clipboard ──────────────────────────────────────────
+  // Copies text, then flashes el. Falls back to execCommand where the
+  // async clipboard API is unavailable (file:// pages, older browsers).
+  function copyText(text, el) {
     navigator.clipboard.writeText(text).then(() => flash(el)).catch(() => {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -2019,6 +2006,15 @@
       document.body.removeChild(ta);
       flash(el);
     });
+  }
+  function copyRow(el) {
+    const text = el.getAttribute('data-copy');
+    if (text) copyText(text, el);
+  }
+  // Button inside a row that copies its own data-copy (e.g. Exxon "Copy short").
+  function copyAlt(ev, btn) {
+    ev.stopPropagation();                   // don't also run the row's copy
+    copyText(btn.getAttribute('data-copy'), btn.closest('.cr'));
   }
   function flash(el) {
     el.classList.add('copied');
@@ -2045,19 +2041,55 @@
     Pink:         ['Amethyst Lens','Rock Salt Lens','Magneto Resonatic Lens']
   };
 
-  // Per-channel popup config, keyed by the row's colour name.
-  //   type:'color'   → list every lens of the given colour(s)
-  //   type:'literal' → list these exact lenses (the Misc grab-bag)
+  // Laser Engraver rows, keyed by each row's data-lens attribute.
+  //   colors → colour groups from LENS_COLORS (any lens of that colour works)
+  //   lenses → specific lenses (only that exact lens works). Some share a
+  //            colour group but also have unique recipes, so they get a bus.
+  // Rows with at least one colour get an "Open Notes" button.
   const LENS_NOTES = {
-    'Red':          { type: 'color', colors: ['Red'] },
-    'Yellow':       { type: 'color', colors: ['Yellow'] },
-    'Orange, Lime': { type: 'color', colors: ['Orange', 'Lime'] },
-    'Blue':         { type: 'color', colors: ['Blue'] },
-    'White':        { type: 'color', colors: ['White'] },
-    'Cyan':         { type: 'color', colors: ['Cyan'] },
-    'Green':        { type: 'color', colors: ['Green'] },
-    'Misc':         { type: 'literal', items: ['Circuitless','Quite Certain Crystal Lens','Amethyst Lens','Olenite Lens','Fayalite Lens','Magneto Resonatic Lens','Spodumene Lens','Rock Salt Lens','Dragonstone Lens','Tanzanite Lens','Reinforced Glass Lens',"Wood's Glass Lens",'Firestone Lens','Force Lens'] }
+    'main':         { colors: ['Yellow', 'Pink', 'Lime', 'Purple'],
+                      lenses: ['Fayalite Lens', 'Quite Certain Crystal Lens', 'Magneto Resonatic Lens',
+                               'Dragonstone Lens', 'Chromatic Lens', 'Force Lens', "Wood's Glass Lens"] },
+    'red':          { colors: ['Red'], lenses: ['Gravitational Lens'] },
+    'cyan':         { colors: ['Cyan'] },
+    'white-orange': { colors: ['White', 'Orange'] },
+    'endereye':     { lenses: ['Endereye Lens', 'Firestone Lens'] },
+    'reinforced':   { lenses: ['Reinforced Glass Lens', 'Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG) Lens'] },
+    'blue':         { colors: ['Blue'] },
+    'diamond':      { lenses: ['Diamond Lens'] },
+    'nether-star':  { lenses: ['Nether Star Lens', 'Enderpearl Lens'] },
+    'green':        { colors: ['Green'] }
   };
+
+  // Adds hidden search terms to every Laser Engraver row and an "Open Notes"
+  // button to rows that list at least one colour. Runs once at load.
+  function initLaserRows() {
+    document.querySelectorAll('.cr[data-lens]').forEach(row => {
+      const key = row.getAttribute('data-lens');
+      const def = LENS_NOTES[key];
+      if (!def) return;
+      const colors = def.colors || [];
+      const lenses = def.lenses || [];
+      const hint = row.querySelector('.cr-hint');
+
+      const search = document.createElement('span');
+      search.className = 'cr-search';
+      search.setAttribute('aria-hidden', 'true');
+      search.textContent = colors.concat(...colors.map(c => LENS_COLORS[c] || []), lenses).join(' ');
+      row.insertBefore(search, hint);
+
+      if (!colors.length) return;   // lens-only rows: the label already names every lens
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cr-btn';
+      btn.textContent = 'Open Notes';
+      btn.addEventListener('click', ev => openLensNotes(ev, key, row));
+      const right = document.createElement('span');
+      right.className = 'cr-right';
+      row.insertBefore(right, hint);
+      right.append(btn, hint);
+    });
+  }
 
   function escHtml(s) {
     return s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
@@ -2068,24 +2100,24 @@
            '</ul>';
   }
 
-  function openLensNotes(ev, key) {
+  function openLensNotes(ev, key, row) {
     if (ev) ev.stopPropagation();           // don't trigger the row's copy
     const def = LENS_NOTES[key];
     if (!def) return;
-    document.getElementById('lens-modal-title').textContent = 'Laser Engraver - ' + key;
-    let html = '';
-    if (def.type === 'literal') {
-      html += '<div class="lens-modal-sub">Exact lenses loaded on this channel.</div>';
-      html += lensListHtml(def.items);
-    } else {
-      html += '<div class="lens-modal-sub">Any one of these works; they share the same color.</div>';
-      def.colors.forEach(c => {
-        const lenses = LENS_COLORS[c] || [];
-        html += def.colors.length > 1
-          ? '<div class="lens-modal-group"><div class="lens-modal-ch">' + escHtml(c) + '</div>' + lensListHtml(lenses) + '</div>'
-          : lensListHtml(lenses);
-      });
-    }
+    const lenses = def.lenses || [];
+    const groups = (def.colors || []).map(c => [c, LENS_COLORS[c] || []]);
+    if (lenses.length) groups.push(['Specific lenses', lenses]);
+    const multi = groups.length > 1;        // headings only when there is more than one list
+    document.getElementById('lens-modal-title').textContent = row.getAttribute('data-copy');
+    let html = '<div class="lens-modal-sub">' + (!multi
+      ? 'Any one of these works; they share the same color.'
+      : 'Any lens of a listed color works.' + (lenses.length ? ' Specific lenses must be that exact lens.' : '')) +
+      '</div>';
+    groups.forEach(([name, items]) => {
+      html += multi
+        ? '<div class="lens-modal-group"><div class="lens-modal-ch">' + escHtml(name) + '</div>' + lensListHtml(items) + '</div>'
+        : lensListHtml(items);
+    });
     document.getElementById('lens-modal-body').innerHTML = html;
     document.getElementById('lens-modal').classList.add('open');
   }
@@ -2108,28 +2140,13 @@
                       .replace(/\b\w/g, c => c.toUpperCase());
     const biome   = cells[1].textContent.replace(/\s+/g, ' ').trim();
     const page    = cells[2].textContent.trim();
-    const text = `Temp/Humidity: ${climate} - Biome: ${biome} - Book of Biomes Page: ${page}`;
-    navigator.clipboard.writeText(text).then(() => flash(tr)).catch(() => {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select(); document.execCommand('copy');
-      document.body.removeChild(ta);
-      flash(tr);
-    });
+    copyText(`Temp/Humidity: ${climate} - Biome: ${biome} - Book of Biomes Page: ${page}`, tr);
   }
 
   // ── Assembler toggle ───────────────────────────────────────────
   function toggleAsm() {
     document.getElementById('asm-dedicated').classList.toggle('hidden');
     document.getElementById('asm-original').classList.toggle('hidden');
-  }
-
-  // ── EBF toggle (Custom <-> Original setup) ─────────────────────
-  function toggleEbf() {
-    document.getElementById('ebf-custom').classList.toggle('hidden');
-    document.getElementById('ebf-original').classList.toggle('hidden');
   }
 
   // ── Section expand/collapse ────────────────────────────────────
@@ -3075,6 +3092,7 @@
   });
 
   colorizePrefix();
+  initLaserRows();
   initCalc();
   initDrag();
 
