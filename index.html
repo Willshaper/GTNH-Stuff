@@ -780,6 +780,20 @@
   .copy-table tbody tr:hover { background: var(--tint-teal); }
   .copy-table tbody tr.copied { background: rgba(79,196,168,0.16); }
 
+  /* Biome finder by Y level (rows built by renderYFinder) */
+  #yfinder-msg:empty { display: none; }
+  .yfinder-table .cr-btn { margin-left: 6px; vertical-align: 1px; }
+  .yf-tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    color: var(--accent2);
+    margin-left: 6px;
+  }
+  .copy-table tbody tr.yf-none { cursor: default; }
+  .copy-table tbody tr.yf-none:hover { background: none; }
+  .yf-none td:nth-child(2) { color: var(--text-dimmer); font-style: italic; }
+
   /* ── Power Calculator ── */
   .calc { display: flex; flex-direction: column; }
 
@@ -1343,6 +1357,28 @@
             <tr onclick="copyBiome(this)"><td>HELLISH / DAMP</td>   <td>Jungle M with Blazing Electron Tube</td>        <td>138</td></tr>
             <tr onclick="copyBiome(this)"><td>SPECIAL</td>          <td>Toxic Everglades</td>                           <td>147</td></tr>
           </tbody>
+        </table>
+
+        <!-- BIOME FINDER BY Y LEVEL
+             Rows are built by renderYFinder() from BIOME_DATA in the script. The preferred
+             biome per climate is read from the table above, so editing that table also
+             changes what the finder suggests first. -->
+        <div class="sub-heading">Biome Finder by Y Level</div>
+        <div class="calc-tip">Apiaries, bee houses and alvearies use the temperature at their own height. Above Y64 every biome gets 1% colder per 6 blocks; at or below Y64 nothing changes. Enter your hive's Y level to see which Book of Biomes page gives each climate there.<br>Click a row to copy it. Use "All" to see every biome that works.</div>
+        <label class="calc-field calc-field-inline">
+          <span class="calc-label">Hive Y level</span>
+          <input id="yfinder-y" class="calc-input" type="number" min="0" max="255" step="1" value="64" oninput="renderYFinder()">
+        </label>
+        <div class="calc-tip" id="yfinder-msg"></div>
+        <table class="tri-table copy-table yfinder-table">
+          <thead>
+            <tr>
+              <td>Climate</td>
+              <td>Biome</td>
+              <td style="text-align:right">Page</td>
+            </tr>
+          </thead>
+          <tbody id="yfinder-body"></tbody>
         </table>
 
         <!-- ACCLIMATISER sub-section -->
@@ -1951,7 +1987,8 @@
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 13V4M4 7.5L8 3.5l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 
-<!-- Lens notes popup - filled + shown by openLensNotes() (Laser Engraver "Open Notes") -->
+<!-- Shared list popup - filled + shown by openLensNotes() (Laser Engraver "Open Notes")
+     and yfOpenAll() (Biome Finder "All N") -->
 <div class="lens-modal" id="lens-modal" onclick="closeLensNotes(event)">
   <div class="lens-modal-card" onclick="event.stopPropagation()">
     <button type="button" class="lens-modal-close" onclick="closeLensNotes(event)" aria-label="Close">&times;</button>
@@ -2147,6 +2184,408 @@
   function toggleAsm() {
     document.getElementById('asm-dedicated').classList.toggle('hidden');
     document.getElementById('asm-original').classList.toggle('hidden');
+  }
+
+  // ── Biome finder by Y level ────────────────────────────────────
+  // Bee housings rate their climate with Forestry's EnumTemperature.getFromBiome(biome, x, y, z),
+  // which uses Minecraft's height-aware biome temperature:
+  //   y <= 64: the biome's base temperature
+  //   y > 64:  base - (noise + y - 64) * 0.05 / 30      (1% colder per 6 blocks)
+  // The noise depends only on X/Z and is worth about +-4 blocks, so a pick within that distance
+  // of a Forestry cutoff is shown as BORDERLINE. Math is rounded to 32-bit floats like Java.
+  //
+  // BIOME_DATA rows: [name, temperature, rainfall, flags, pages, singleplayer pages or 0]
+  //   flags: 1 = Hellish (Forestry always rates it Hellish)
+  //          2 = temperature was rounded in the dump, so its borderline window is wider
+  //   pages: Book of Biomes pages on servers; singleplayer pages are listed only where they differ.
+  // The block between the markers is generated from Biome Book Dump files by
+  // BiomeBookDump/tools/biome_data_js.py. Regenerate it after a pack update instead of editing it.
+  // BIOME_DATA:BEGIN
+  const BIOME_DATA = [
+    ["Beach", 0.8, 0.4, 0, [1], 0],
+    ["MushroomIslandShore", 0.9, 1, 0, [2], 0],
+    ["Stone Beach", 0.2, 0.3, 0, [3], 0],
+    ["Cold Beach", 0.05, 0.3, 0, [4, 251], 0],
+    ["Tropics", 1.2, 1, 0, [5, 324, 351], 0],
+    ["Ice Ocean", 0, 0.1, 0, [6, 261, 352], 0],
+    ["Cold Ocean", 0.5, 0.4, 0, [7, 69, 353], 0],
+    ["Temperate Ocean", 0.8, 0.6, 0, [8, 70, 354], 0],
+    ["Hot Ocean", 0.8, 0.2, 0, [9, 236, 355], 0],
+    ["Wet Ocean", 0.9, 0.9, 0, [10, 356], 0],
+    ["Ocean Oasis", 0.9, 0.9, 0, [11, 357], 0],
+    ["Ice Ocean", 0, 0.1, 0, [12, 265, 358], 0],
+    ["Cold Ocean", 0.5, 0.4, 0, [13, 77, 359], 0],
+    ["Temperate Ocean", 0.8, 0.6, 0, [14, 78, 360], 0],
+    ["Hot Ocean", 0.8, 0.2, 0, [15, 239, 361], 0],
+    ["Wet Ocean", 0.9, 0.9, 0, [16, 362], 0],
+    ["Ocean Oasis", 0.9, 0.9, 0, [17, 363], 0],
+    ["Forest", 0.7, 0.8, 0, [18], 0],
+    ["Taiga", 0.25, 0.8, 0, [19], 0],
+    ["TaigaHills", 0.25, 0.8, 0, [20, 110], 0],
+    ["ForestHills", 0.7, 0.8, 0, [21, 113], 0],
+    ["JungleEdge", 0.95, 0.8, 0, [22], 0],
+    ["Birch Forest", 0.6, 0.6, 0, [23], 0],
+    ["Birch Forest Hills", 0.6, 0.6, 0, [24, 114], 0],
+    ["Roofed Forest", 0.7, 0.8, 0, [25, 366], 0],
+    ["Cold Taiga", -0.5, 0.4, 0, [26, 252], 0],
+    ["Cold Taiga Hills", -0.5, 0.4, 0, [27, 115, 253], 0],
+    ["Mega Taiga", 0.3, 0.8, 0, [28], 0],
+    ["Mega Taiga Hills", 0.3, 0.8, 0, [29, 116], 0],
+    ["Extreme Hills+", 0.2, 0.3, 0, [30, 156], 0],
+    ["Magical Forest", 0.7, 0.6, 0, [31, 388], [31, 403]],
+    ["Alps Forest", 0, 0.5, 0, [32, 158, 255], 0],
+    ["Bamboo Forest", 1.2, 0.9, 0, [33], 0],
+    ["Bog", 0.5, 0.9, 0, [34, 276], 0],
+    ["Boreal Forest", 0.5, 0.6, 0, [35], 0],
+    ["Cherry Blossom Grove", 0.6, 0.8, 0, [36, 389], [36, 404]],
+    ["Coniferous Forest", 0.5, 0.5, 0, [37, 119], 0],
+    ["Snowy Coniferous Forest", 0, 0.5, 0, [38, 120, 257], 0],
+    ["Dead Forest", 0.4, 0.3, 0, [39, 373], 0],
+    ["Deciduous Forest", 0.6, 0.8, 0, [40], 0],
+    ["Fen", 0.4, 0.4, 0, [41, 278], 0],
+    ["Frost Forest", 0, 0.5, 0, [42, 258], 0],
+    ["Fungi Forest", 0.9, 1, 0, [43, 279, 390], [43, 279, 405]],
+    ["Grove", 0.7, 0.8, 0, [44, 175], 0],
+    ["Jade Cliffs", 0.8, 0.9, 0, [45, 162], 0],
+    ["Mangrove", 0.8, 0.9, 0, [46, 319, 346], 0],
+    ["Maple Woods", 0.2, 0.8, 0, [47], 0],
+    ["Meadow", 0.7, 0.7, 0, [48, 178], 0],
+    ["Meadow Forest", 0.7, 0.7, 0, [49, 179], 0],
+    ["Mountain", 0.5, 0.1, 0, [50, 163], 0],
+    ["Mystic Grove", 0.7, 1, 0, [51, 392], [51, 407]],
+    ["Kelp Forest", 0.5, 0.9, 0, [52, 322, 349], 0],
+    ["Ominous Woods", 0.5, 0.9, 0, [53, 284, 375, 393], [53, 284, 375, 408]],
+    ["Orchard", 0.7, 0.7, 0, [54, 180], 0],
+    ["Rainforest", 1, 1, 0, [55, 125], 0],
+    ["Redwood Forest", 0.7, 0.7, 0, [56], 0],
+    ["Sacred Springs", 0.5, 0.5, 0, [57, 164, 394], [57, 164, 409]],
+    ["Seasonal Forest", 0.5, 0.8, 0, [58], 0],
+    ["Shield", 0.5, 0.8, 0, [59, 323, 350], 0],
+    ["Silkglades", 0.5, 0.9, 0, [60, 286, 378], 0],
+    ["Sludgepit", 0.8, 0.9, 0, [61, 287, 302, 379], 0],
+    ["Spruce Woods", 0.7, 0.8, 0, [62], 0],
+    ["Temperate Rainforest", 0.8, 1.2, 0, [63, 126], 0],
+    ["Thicket", 0.6, 0.2, 0, [64, 186], 0],
+    ["Wetland", 0.6, 0.9, 0, [65, 288], 0],
+    ["Woodland", 0.6, 0.4, 0, [66], 0],
+    ["Cold River", 0.5, 0.4, 0, [67, 326], 0],
+    ["Temperate River", 0.8, 0.6, 0, [68, 327], 0],
+    ["Snow Forest", 0, 0.1, 0, [71, 263], 0],
+    ["Cold Forest", 0.5, 0.4, 0, [72, 74, 127], 0],
+    ["Redwood", 0.7, 0.6, 0, [73], 0],
+    ["Cold River", 0.5, 0.4, 0, [75, 332], 0],
+    ["Temperate River", 0.8, 0.6, 0, [76, 333], 0],
+    ["Snow Forest", 0, 0.1, 0, [79, 267], 0],
+    ["Cold Forest", 0.5, 0.4, 0, [80, 87, 133], 0],
+    ["Redwood", 0.7, 0.6, 0, [81], 0],
+    ["Jungle Mesa", 0.9, 1, 0, [82, 128], 0],
+    ["High Rainforest", 0.9, 0.9, 0, [83, 129], 0],
+    ["Jungle Hills", 0.9, 0.9, 0, [84, 130], 0],
+    ["Jungle Canyon", 0.9, 0.9, 0, [85, 131], 0],
+    ["Redwood Jungle", 0.9, 0.9, 0, [86, 132], 0],
+    ["Flower Forest", 0.7, 0.8, 0, [88, 135], 0],
+    ["Mega Spruce Taiga", 0.25, 0.8, 0, [89], 0],
+    ["Mesa Plateau F M", 2, 0, 0, [90, 245], 0],
+    ["Fire Swamp", 1, 0.4, 0, [91, 295, 311], 0],
+    ["Twilight Highlands", 0.4, 0.7, 0, [92, 100, 166], 0],
+    ["Mushroom Forest", 0.8, 0.8, 0, [93, 101], 0],
+    ["Twilight Forest", 0.5, 0.5, 0, [94, 98], 0],
+    ["Dense Twilight Forest", 0.7, 0.8, 0, [95, 99], 0],
+    ["Enchanted Forest", 0.5, 0.5, 0, [96, 107, 395], [96, 107, 410]],
+    ["Toxic Everglades", 0.5, 0.7, 0, [97, 147], 0],
+    ["Snowy Forest", 0.13, 0.9, 2, [102, 271, 272], 0],
+    ["Oak Savanna", 0.9, 0, 0, [103, 214], 0],
+    ["Firefly Forest", 0.5, 1, 0, [104, 213], 0],
+    ["Deep Mushroom Forest", 0.8, 1, 0, [105, 210], 0],
+    ["Dark Forest", 0.7, 0.8, 0, [106, 383], 0],
+    ["Dark Forest Center", 0.7, 0.8, 0, [108, 384, 396], [108, 384, 411]],
+    ["Extreme Hills", 0.2, 0.3, 0, [109, 153], 0],
+    ["DesertHills", 2, 0, 0, [111, 222], 0],
+    ["JungleHills", 0.95, 0.9, 0, [112], 0],
+    ["Canyon", 1, 0.3, 0, [117, 159, 228], 0],
+    ["Canyon Ravine", 1, 0.3, 0, [118, 229], 0],
+    ["Glacier", 0, 0.2, 0, [121, 259], 0],
+    ["Grassland", 0.6, 0.7, 0, [122, 174, 280], 0],
+    ["Highland", 0.5, 0.8, 0, [123, 161], 0],
+    ["Moor", 0.5, 1, 0, [124, 283], 0],
+    ["Extreme Hills M", 0.2, 0.3, 0, [134], 0],
+    ["Taiga M", 0.25, 0.8, 0, [136], 0],
+    ["Ice Plains Spikes", 0, 0.5, 0, [137, 268], 0],
+    ["Jungle M", 0.95, 0.9, 0, [138], 0],
+    ["JungleEdge M", 0.95, 0.8, 0, [139], 0],
+    ["Birch Forest M", 0.6, 0.6, 0, [140], 0],
+    ["Birch Forest Hills M", 0.6, 0.6, 0, [141], 0],
+    ["Roofed Forest M", 0.7, 0.8, 0, [142], 0],
+    ["Cold Taiga M", -0.5, 0.4, 0, [143, 269], 0],
+    ["Extreme Hills+ M", 0.2, 0.3, 0, [144], 0],
+    ["Savanna M", 1.1, 0, 0, [145], 0],
+    ["Savanna Plateau M", 1, 0, 0, [146], 0],
+    ["Thornlands", 0.3, 0.2, 0, [148, 215, 313], 0],
+    ["Mesa", 2, 0, 0, [149, 223], 0],
+    ["Mesa Plateau F", 2, 0, 0, [150, 224], 0],
+    ["Mesa Plateau", 2, 0, 0, [151, 225], 0],
+    ["Highlands Center", 0.3, 0.2, 0, [152, 212, 312], 0],
+    ["Ice Mountains", 0, 0.5, 0, [154, 250], 0],
+    ["Extreme Hills Edge", 0.2, 0.3, 0, [155], 0],
+    ["Alps", 0, 0.5, 0, [157, 254], 0],
+    ["Crag", 1, 0, 0, [160, 300, 372], 0],
+    ["Volcano", 2, 0.05, 0, [165, 304], 0],
+    ["Plains", 0.8, 0.4, 0, [167], 0],
+    ["Savanna", 1.2, 0, 0, [168], 0],
+    ["Savanna Plateau", 1, 0, 0, [169], 0],
+    ["Brushland", 1.2, 0.1, 0, [170], 0],
+    ["Chaparral", 0.8, 0.6, 0, [171], 0],
+    ["Flower Field", 0.6, 0.7, 0, [172], 0],
+    ["Garden", 0.7, 0.8, 0, [173, 391], [173, 406]],
+    ["Heathland", 0.8, 0.2, 0, [176], 0],
+    ["Lavender Fields", 0.6, 0.7, 0, [177], 0],
+    ["Outback", 1.3, 0.05, 0, [181, 233], 0],
+    ["Prairie", 0.8, 0.3, 0, [182], 0],
+    ["Scrubland", 1.2, 0, 0, [183], 0],
+    ["Shrubland", 0.6, 0.05, 0, [184], 0],
+    ["Steppe", 0.7, 0.05, 0, [185, 234], 0],
+    ["Hot Plains", 0.9, 0.1, 0, [187], 0],
+    ["Hot Forest", 0.8, 0.2, 0, [188], 0],
+    ["Plains (RWG)", 0.6, 0.4, 0, [189], 0],
+    ["Hot Plains", 0.9, 0.1, 0, [190], 0],
+    ["Hot Forest", 0.8, 0.2, 0, [191], 0],
+    ["Plains (RWG)", 0.6, 0.4, 0, [192], 0],
+    ["Dry River", 1, 0, 0, [193, 241], 0],
+    ["Eucalyptus Forest", 0.9, 1, 0, [194], 0],
+    ["Land of Lakes", 0.5, 0.9, 0, [195], 0],
+    ["Lush River", 0.7, 0.8, 0, [196, 337], 0],
+    ["Origin Valley", 0.7, 0.8, 0, [197], 0],
+    ["Polar Chasm", 2, 0, 0, [198], 0],
+    ["Seasonal Forest Clearing", 0.5, 0.8, 0, [199], 0],
+    ["Spectral Garden", 2, 0, 0, [200], 0],
+    ["Xeric Shrubland", 1, 0.2, 0, [201, 242], 0],
+    ["Dense Forest", 0.7, 0.7, 0, [202], 0],
+    ["Sunflower Plains", 0.8, 0.4, 0, [203], 0],
+    ["Desert M", 2, 0, 0, [204, 243], 0],
+    ["Storage Cell", -100, 0.5, 0, [205], 0],
+    ["space", 0.5, 0, 0, [206], 0],
+    ["Mesa (Bryce)", 2, 0, 0, [207, 244], 0],
+    ["Mesa Plateau M", 2, 0, 0, [208, 246], 0],
+    ["Twilight Clearing", 0.8, 0.4, 0, [209, 220], 0],
+    ["Twilight Glacier", 0, 0.1, 0, [211, 270, 273, 310], 0],
+    ["Oasis", 0.9, 0.9, 0, [216], 0],
+    ["Temperate Forest", 0.8, 0.6, 0, [217], 0],
+    ["Oasis", 0.9, 0.9, 0, [218], 0],
+    ["Temperate Forest", 0.8, 0.6, 0, [219], 0],
+    ["Desert", 2, 0, 0, [221], 0],
+    ["Desert Oil Field", 2, 0, 0, [226], 0],
+    ["marsFlat", 0.5, 0, 0, [227], 0],
+    ["Corrupted Sands", 2, 0, 1, [230, 371], 0],
+    ["Lush Desert", 1.1, 0.5, 0, [231], 0],
+    ["Oasis", 2, 0.3, 0, [232], 0],
+    ["Hot River", 0.8, 0.2, 0, [235, 328], 0],
+    ["Hot Desert", 1, 0, 0, [237], 0],
+    ["Hot River", 0.8, 0.2, 0, [238, 334], 0],
+    ["Hot Desert", 1, 0, 0, [240], 0],
+    ["FrozenOcean", 0, 0.5, 0, [247, 341], 0],
+    ["FrozenRiver", 0, 0.5, 0, [248, 315], 0],
+    ["Ice Plains", 0, 0.5, 0, [249, 296], 0],
+    ["Arctic", 0.05, 0.5, 0, [256, 298], 0],
+    ["Ice River", 0, 0.1, 0, [260, 325], 0],
+    ["Snow Desert", 0, 0.1, 0, [262, 306], 0],
+    ["Ice River", 0, 0.1, 0, [264, 331], 0],
+    ["Snow Desert", 0, 0.1, 0, [266, 308], 0],
+    ["Swampland", 0.8, 0.9, 0, [274], 0],
+    ["Bayou", 0.8, 0.9, 0, [275, 317, 344], 0],
+    ["Dead Swamp", 0.7, 0.9, 0, [277, 374], 0],
+    ["Lush Swamp", 0.7, 1, 0, [281, 318, 345], 0],
+    ["Marsh", 0.5, 0.9, 0, [282, 320, 347], 0],
+    ["Quagmire", 0.8, 0.9, 0, [285, 301, 377], 0],
+    ["Land of Lakes Marsh", 0.5, 0.9, 0, [289], 0],
+    ["Swampland M", 0.8, 0.9, 0, [290], 0],
+    ["Twilight Lake", 0.66, 1, 2, [291, 364, 365], 0],
+    ["Twilight Stream", 0.5, 1, 0, [292, 338, 339], 0],
+    ["Twilight Swamp", 0.8, 0.9, 0, [293, 294], 0],
+    ["Tainted Land", 0.5, 0.5, 0, [297, 385], [297, 400]],
+    ["Boneyard", 2, 0, 1, [299, 370], 0],
+    ["Tundra", 0.2, 0.5, 0, [303], 0],
+    ["Wasteland", 1, 0.05, 0, [305, 382], 0],
+    ["Cold Plains", 0.2, 0.2, 0, [307], 0],
+    ["Cold Plains", 0.2, 0.2, 0, [309], 0],
+    ["River", 0.5, 0.5, 0, [314], 0],
+    ["Ocean Oil Field", 0.5, 0.5, 0, [316, 343], 0],
+    ["Coral Reef", 0.5, 0.9, 0, [321, 348], 0],
+    ["Wet River", 0.9, 0.9, 0, [329], 0],
+    ["River Oasis", 0.9, 0.9, 0, [330], 0],
+    ["Wet River", 0.9, 0.9, 0, [335], 0],
+    ["River Oasis", 0.9, 0.9, 0, [336], 0],
+    ["Ocean", 0.5, 0.5, 0, [340], 0],
+    ["Deep Ocean", 0.5, 0.5, 0, [342], 0],
+    ["Eerie", 0.5, 0.5, 0, [367, 386], [367, 401]],
+    ["Eldritch", 0.5, 0.5, 0, [368, 387], [368, 402]],
+    ["asteroids", 0.5, 0, 0, [369], 0],
+    ["Phantasmagoric Inferno", 2, 0, 1, [376], 0],
+    ["Undergarden", 2, 0, 1, [380], 0],
+    ["Visceral Heap", 2, 0, 1, [381], 0],
+  ];
+  // BIOME_DATA:END
+
+  const f32 = Math.fround;
+  const YF_TEMPS = ['ICY', 'COLD', 'NORMAL', 'WARM', 'HOT', 'HELLISH'];
+  const YF_HUMS = ['ARID', 'NORMAL', 'DAMP'];
+  const YF_NOISE = 4;      // blocks of X/Z wobble either way
+  const YF_ROUNDING = 3;   // extra blocks when the dump rounded the temperature (0.005 = 3 blocks)
+  const YF_BOUNDS = { ICY: [-Infinity, 0], COLD: [0, 0.35], NORMAL: [0.35, 0.85], WARM: [0.85, 1], HOT: [1, Infinity] };
+  const YF_KEY = 'gtnh_yfinder_y';
+
+  // Forestry 4.11 cutoffs (EnumTemperature.getFromValue / EnumHumidity.getFromValue).
+  function yfTempClass(t) {
+    return t > 1 ? 'HOT' : t > f32(0.85) ? 'WARM' : t > f32(0.35) ? 'NORMAL' : t > 0 ? 'COLD' : 'ICY';
+  }
+  function yfHumClass(r) {
+    r = f32(r);
+    return r > f32(0.85) ? 'DAMP' : r >= f32(0.3) ? 'NORMAL' : 'ARID';
+  }
+  // BiomeGenBase.getFloatTemperature(x, y, z) for a given noise value.
+  function yfTempAt(base, y, noise) {
+    base = f32(base);
+    if (y <= 64) return base;
+    return f32(base - f32(f32(f32(f32(noise + y) - 64) * f32(0.05)) / 30));
+  }
+
+  // Climate of one biome at height y: { key: 'ICY/DAMP', temp, border, margin (blocks to a cutoff) }.
+  function yfClassify(b, y) {
+    const hum = yfHumClass(b[2]);
+    if (b[3] & 1) return { key: 'HELLISH/' + hum, temp: f32(b[1]), border: false, margin: Infinity };
+    const temp = yfTempAt(b[1], y, 0);
+    const cls = yfTempClass(temp);
+    const w = YF_NOISE + (b[3] & 2 ? YF_ROUNDING : 0);
+    const border = yfTempClass(yfTempAt(b[1], y, -w)) !== cls || yfTempClass(yfTempAt(b[1], y, w)) !== cls;
+    const [lo, hi] = YF_BOUNDS[cls];
+    return { key: cls + '/' + hum, temp, border, margin: Math.min(temp - lo, hi - temp) * 600 };
+  }
+
+  // The hand-picked biome per climate, read once from the Book of Biomes table above.
+  let yfPreferred = null;
+  function yfPreferredBiomes() {
+    if (yfPreferred) return yfPreferred;
+    yfPreferred = {};
+    document.querySelectorAll('tr[onclick^="copyBiome"]').forEach(tr => {
+      const cells = tr.querySelectorAll('td');
+      const name = cells[1].cloneNode(true);
+      name.querySelectorAll('span').forEach(s => s.remove());   // drop notes like "(elevated Y level)"
+      yfPreferred[cells[0].textContent.replace(/\s/g, '')] = name.textContent.replace(/ with .*$/, '').trim();
+    });
+    return yfPreferred;
+  }
+
+  // Every biome grouped by climate at height y, best first: clear of cutoffs, then the
+  // hand-picked biome, then the one furthest from a cutoff, then by name.
+  function yfCandidates(y) {
+    const pref = yfPreferredBiomes();
+    const groups = {};
+    BIOME_DATA.forEach(b => {
+      const c = yfClassify(b, y);
+      c.b = b;
+      (groups[c.key] = groups[c.key] || []).push(c);
+    });
+    Object.keys(groups).forEach(key => groups[key].sort((p, q) =>
+      (p.border - q.border) ||
+      ((pref[key] !== p.b[0]) - (pref[key] !== q.b[0])) ||
+      (q.margin - p.margin) ||                              // NaN for two Hellish biomes: falls through
+      (p.b[0] < q.b[0] ? -1 : p.b[0] > q.b[0] ? 1 : 0)));
+    return groups;
+  }
+
+  // Heights (0-255) where each climate has at least one non-borderline biome. Built once.
+  let yfWorking = null;
+  function yfNearestHeight(key, y) {
+    if (!yfWorking) {
+      yfWorking = {};
+      for (let h = 0; h <= 255; h++) {
+        const seen = new Set();
+        BIOME_DATA.forEach(b => { const c = yfClassify(b, h); if (!c.border) seen.add(c.key); });
+        seen.forEach(k => (yfWorking[k] = yfWorking[k] || []).push(h));
+      }
+    }
+    let best = null;
+    (yfWorking[key] || []).forEach(h => { if (best === null || Math.abs(h - y) < Math.abs(best - y)) best = h; });
+    return best;
+  }
+
+  function yfTitle(s) { return s.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()); }
+  function yfPages(b) { return b[4].join(', '); }
+  function yfSpNote(b) { return b[5] ? ' (singleplayer: ' + b[5].join(', ') + ')' : ''; }
+  function escAttr(s) { return escHtml(s).replace(/"/g, '&quot;'); }
+
+  function renderYFinder() {
+    const input = document.getElementById('yfinder-y');
+    const msg = document.getElementById('yfinder-msg');
+    const body = document.getElementById('yfinder-body');
+    const y = Number(input.value);
+    if (input.value.trim() === '' || !Number.isInteger(y) || y < 0 || y > 255) {
+      msg.textContent = 'Enter a whole Y level from 0 to 255.';
+      body.innerHTML = '';
+      return;
+    }
+    lsSet(YF_KEY, String(y));
+    const groups = yfCandidates(y);
+    let html = '', missing = 0, borderline = 0;
+    YF_TEMPS.forEach(t => YF_HUMS.forEach(h => {
+      const key = t + '/' + h;
+      const list = groups[key] || [];
+      const climate = t + ' / ' + h;
+      if (!list.length) {
+        let text = 'No biome is Hellish with this humidity. Use temperature/humidity upgrades.';
+        if (t !== 'HELLISH') {
+          missing++;
+          const near = yfNearestHeight(key, y);
+          text = 'No biome gives this at Y' + y + '. Use temperature/humidity upgrades' +
+                 (near === null ? '.' : ', or build at Y' + near + '.');
+        }
+        html += '<tr class="yf-none"><td>' + climate + '</td><td>' + text + '</td><td>-</td></tr>';
+        return;
+      }
+      const best = list[0];
+      if (best.border) borderline++;
+      const copy = 'Temp/Humidity: ' + yfTitle(t) + '/' + yfTitle(h) + ' - Biome: ' + best.b[0] +
+                   ' - Book of Biomes Page: ' + yfPages(best.b) + yfSpNote(best.b) + ' - Hive Y: ' + y;
+      html += '<tr data-copy="' + escAttr(copy) + '" onclick="copyRow(this)"><td>' + climate + '</td><td>' +
+              escHtml(best.b[0]) + (best.border ? '<span class="yf-tag">BORDERLINE</span>' : '') +
+              (list.length > 1 ? '<button type="button" class="cr-btn" onclick="yfOpenAll(event, \'' + key +
+                                 '\')">All ' + list.length + '</button>' : '') +
+              '</td><td>' + yfPages(best.b) + (best.b[5] ? '<span class="yf-tag">SP ' + best.b[5].join(', ') + '</span>' : '') +
+              '</td></tr>';
+    }));
+    body.innerHTML = html;
+
+    const colder = (y - 64) / 6;
+    const parts = [y <= 64
+      ? 'At or below Y64 height changes nothing: these are the biomes\' normal climates.'
+      : 'At Y' + y + ' every biome is ' + (colder < 10 ? colder.toFixed(1) : Math.round(colder)) + '% colder than normal.'];
+    if (missing) {
+      parts.push(missing + (missing === 1 ? ' climate has' : ' climates have') +
+                 ' no biome at this height; use temperature/humidity upgrades for ' + (missing === 1 ? 'it.' : 'them.'));
+    }
+    if (borderline) {
+      parts.push('BORDERLINE picks are within a few blocks of a cutoff, so the result can depend on where you build. Upgrades are safer there.');
+    }
+    msg.textContent = parts.join(' ');
+  }
+
+  // "All N" button: every biome that gives this climate at the current height, in the shared popup.
+  function yfOpenAll(ev, key) {
+    ev.stopPropagation();                   // don't also copy the row
+    const y = Number(document.getElementById('yfinder-y').value);
+    const [t, h] = key.split('/');
+    const items = (yfCandidates(y)[key] || []).map(c => c.b[0] + ': page' + (c.b[4].length > 1 ? 's ' : ' ') +
+      yfPages(c.b) + yfSpNote(c.b) + ' (' + Math.round(c.temp * 100) + '%' + (c.border ? ', borderline' : '') + ')');
+    document.getElementById('lens-modal-title').textContent = yfTitle(t) + ' / ' + yfTitle(h) + ' at Y' + y;
+    document.getElementById('lens-modal-body').innerHTML =
+      '<div class="lens-modal-sub">Any of these gives this climate at this height. The % is the biome\'s ' +
+      'temperature there; borderline ones are within a few blocks of a cutoff.</div>' + lensListHtml(items);
+    document.getElementById('lens-modal').classList.add('open');
+  }
+
+  function initYFinder() {
+    const saved = lsGet(YF_KEY);
+    if (saved !== null) document.getElementById('yfinder-y').value = saved;
+    renderYFinder();
   }
 
   // ── Section expand/collapse ────────────────────────────────────
@@ -3093,6 +3532,7 @@
 
   colorizePrefix();
   initLaserRows();
+  initYFinder();
   initCalc();
   initDrag();
 
